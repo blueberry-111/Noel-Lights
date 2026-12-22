@@ -1,0 +1,5 @@
+*.bin binary
+*.wasm binary
+*.mp3 binary
+*.task binary
+*.jpg binary
