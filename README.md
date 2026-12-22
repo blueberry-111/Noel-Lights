@@ -2,7 +2,7 @@
 
 让照片和祝福随星光旋转。张开手掌，树枝化成星尘。握拳让珠光小球聚拢，比个耶就能点亮一场烟花。
 
-[在线体验](https://noel-lights.netlify.app/)　·　[下载完整项目 ZIP](https://github.com/meihuiliang88-beep/Noel-Lights/archive/refs/heads/main.zip)　·　[互动指南](#互动指南)
+[在线体验](https://noel-lights.netlify.app/)　·　[下载完整项目 ZIP](https://github.com/blueberry-111/Noel-Lights/archive/refs/heads/main.zip)　·　[互动指南](#互动指南)
 
 ![极光、雪山和圣诞照片树](docs/tree.jpg)
 
@@ -19,7 +19,7 @@
 安装 [Git](https://git-scm.com/) 和 [Node.js 22 或更新版](https://nodejs.org/) 后，复制以下命令到终端即可。
 
 ```sh
-git clone https://github.com/meihuiliang88-beep/Noel-Lights.git noel-lights
+git clone https://github.com/blueberry-111/Noel-Lights.git noel-lights
 cd noel-lights
 npm start
 ```
@@ -30,7 +30,7 @@ npm start
 
 也可以把下面这句话复制给编程助手。
 
-> 请把 https://github.com/meihuiliang88-beep/Noel-Lights 克隆到新目录，检查 Node.js 版本，运行 npm test 和 npm start，打开终端显示的本地地址，验证页面可见并保留本地服务。请不要上传照片或部署到公网。
+> 请把 https://github.com/blueberry-111/Noel-Lights 克隆到新目录，检查 Node.js 版本，运行 npm test 和 npm start，打开终端显示的本地地址，验证页面可见并保留本地服务。请不要上传照片或部署到公网。
 
 ## 互动指南
 
