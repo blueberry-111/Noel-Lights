@@ -12,7 +12,7 @@ import {fire,drawFireworks,clearShow} from './fireworks'
 import {hands} from './hand'
 import c from './config'
 import './style.css'
-import {offline,embedded,cloud,editing,viewing,api,Share,links} from './cloud'
+import {offline,savedKey,embedded,cloud,editing,viewing,api,Share,links} from './cloud'
 declare const SONG:string
 const PRESET=JSON.parse(document.querySelector("#defaults").textContent)
 let shared:any=embedded;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -319,7 +319,7 @@ async function start(){
  try{const r=await api('read');shared=r.data;cloud.version=r.version}
  catch(e){root.render(<section><div><p>{e.message}</p><button onClick={()=>location.reload()}>重新加载</button>　<a style={{color:'#ffdb97'}} href="/">制作自己的树</a></div></section>);return}
  }else if(!viewing&&!offline){
- try{let last=JSON.parse(localStorage.noelLatest);if(last?.id&&last.key)Object.assign(cloud,last)}catch{}
+ try{let last=JSON.parse(localStorage[savedKey]);if(last?.id&&last.key)Object.assign(cloud,last)}catch{}
  }
  root.render(<App/>)
 }
