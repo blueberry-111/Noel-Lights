@@ -6,13 +6,23 @@
 
 ![极光、雪山和圣诞照片树](docs/tree.jpg)
 
+## 用 WorkBuddy 安装并分享
+
+复制这段话给 WorkBuddy 或其他编程助手。
+
+> 请从 https://github.com/blueberry-111/Noel-Lights 下载最新 main 分支，用 Node.js 22 或更新版在项目根目录执行 npm test 和 npm start，打开终端显示的本地网址并保留运行。不要用静态服务器或直接双击 HTML。确认「分享」中能看到「上传并生成分享链接」，不用替我上传照片。
+
+**原用户更新**　请先回到旧版的编辑首页，确认照片与祝福还在，保存草稿。用同一个浏览器、主机名和端口打开新版。旧链接和二维码需重新生成。若原端口已占用，可运行 `npm start -- --port 4187` 单独试用，其他端口的草稿不会自动同步。
+
+**发给朋友**　点「编辑 → 保存与分享 → 上传并生成分享链接」，选择「仅观看」，复制 `https://noel-lights.netlify.app/t/…` 或发送对应二维码。微信中如果没有摄像头权限，可以点按互动。「共同编辑」包含编辑权限，请只发给可信的人。分享后本机可以关机。若无法连接分享站，请导出 HTML 并在[在线版](https://noel-lights.netlify.app/)的「编辑 → 照片」中导入，再保存分享。
+
 ## 第一次使用
 
 | 想做什么 | 怎么开始 |
 | --- | --- |
 | 直接体验，保存自己的照片和祝福 | 在 GitHub 选 **Code → Download ZIP**，解压后用桌面浏览器打开 [offline/Noel-Lights.html](offline/Noel-Lights.html)。点「编辑」后可导出带照片的 HTML。 |
-| 启用摄像头手势，试用分享和协作 | 安装 [Node.js 22 或更新版](https://nodejs.org/)，在项目根目录运行下方命令。启动使用仓库里的成品，无需先下载依赖。 |
-| 给朋友发公网网址或二维码 | 将仓库部署到自己的 Netlify，步骤见下文。 |
+| 启用摄像头手势，联网分享和协作 | 安装 [Node.js 22 或更新版](https://nodejs.org/)，在项目根目录运行下方命令。启动使用仓库里的成品，无需先下载依赖。 |
+| 给朋友发公网网址或二维码 | 使用上述本机服务上传到项目分享站，或者部署到自己的 Netlify。 |
 
 ### 复制仓库链接安装
 
@@ -26,7 +36,7 @@ npm start
 
 已下载解压的用户可以进入含有本文件的文件夹，直接运行 `npm start`。Windows 可双击 `Start-Windows.cmd`，macOS 可在终端执行 `bash Start-Mac.command`。运行期间保持终端打开，按 Ctrl+C 停止。
 
-打开 [http://127.0.0.1:4173](http://127.0.0.1:4173)。本机服务只监听回环地址。分享数据暂存在内存，关掉服务会清空。**不要把 127.0.0.1 的链接发给别人**。本地编辑草稿由浏览器另行保存，清除网站数据会丢失草稿。
+打开 [http://127.0.0.1:4173](http://127.0.0.1:4173)。本机服务只监听回环地址。请在「保存与分享」点击「上传并生成分享链接」，把照片和祝福上传到 noel-lights.netlify.app。仅导出本地 HTML 不会上传。请使用生成的 HTTPS 链接或二维码，不要转发地址栏的 127.0.0.1。本机旧版生成的链接需要重新生成。本地编辑草稿由浏览器另行保存，清除网站数据会丢失草稿。
 
 也可以把下面这句话复制给编程助手。
 
@@ -78,7 +88,7 @@ npm start
 - `client/src/config.ts` 设置默认祝福、配色、礼物数量和音乐。刷新时旧草稿可能覆盖默认值，可在新浏览器配置中检查。
 - `client/src/tree.tsx`、`art.ts`、`magic.ts` 和 `fireworks.ts` 负责树、山景、珠光和烟花。`fireAudio.ts` 控制烟花声音。
 - `client/src/recognize.ts`、`hand.ts`、`scripts/workerfast.js` 负责手势识别。模型与运行时位于 `site/hand`。构建会重新生成压缩分块。
-- `server/tree.mjs` 是分享接口的公共逻辑。`server/local.mjs` 使用内存存储。`netlify/functions/tree.mjs` 连接 Netlify Blobs。
+- `server/tree.mjs` 是分享接口的公共逻辑。`server/local.mjs` 通过 server/relay.mjs 转发至项目网站。`netlify/functions/tree.mjs` 连接 Netlify Blobs。
 - `npm test` 检查模拟手势和分享读写、冲突、权限、撤销。`npm run build` 重建 `site` 和 `offline/Noel-Lights.html`。修改源码后请同时提交成品。离线页面的在线入口可在 `client/src/cloud.tsx` 替换为自己的地址。
 - 两首音频成品位于 `client/public`。如需重新合成，在仓库根目录用 Python 安装 numpy、scipy、soundfile，并确保 FFmpeg 在 PATH 中。运行 `python scripts/fireworks.py` 生成烟花声，运行 `python scripts/music.py` 生成音乐 WAV。用 `ffmpeg -y -i music.wav -b:a 128k client/public/noel.mp3` 转换，再重建项目。普通用户无需安装这些工具。
 
